@@ -1,0 +1,6 @@
+{
+  "name": "AyurTrace Chain",
+  "description": "Blockchain-powered Ayurvedic herb geo-traceability, AI botanical verification, laboratory quality scoring, and consumer QR transparency platform.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,42 @@
+import express from "express";
+import path from "path";
+import { createServer as createViteServer } from "vite";
+
+// Import route modules
+import healthRoutes from "./routes/health";
+import blockchainRoutes from "./routes/blockchain";
+import aiRoutes from "./routes/ai";
+
+const app = express();
+const PORT = 3000;
+
+app.use(express.json({ limit: "25mb" }));
+app.use(express.urlencoded({ extended: true, limit: "25mb" }));
+
+// Mount API routes
+app.use("/api", healthRoutes);
+app.use("/api", blockchainRoutes);
+app.use("/api", aiRoutes);
+
+// Vite middleware configuration
+async function startServer() {
+  if (process.env.NODE_ENV !== "production") {
+    const vite = await createViteServer({
+      server: { middlewareMode: true },
+      appType: "spa",
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distPath = path.join(process.cwd(), "dist");
+    app.use(express.static(distPath));
+    app.get("*", (req, res) => {
+      res.sendFile(path.join(distPath, "index.html"));
+    });
+  }
+
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`🌿 AyurTrace Chain Server running on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer();
